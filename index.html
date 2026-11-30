@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-<link rel="stylesheet" href="styles.css?v=12">
+<link rel="stylesheet" href="styles.css?v=15">
 </head>
 <body>
 
@@ -32,7 +32,7 @@
     <a href="#store">Store</a>
   </nav>
   <div class="nav__actions">
-    <a class="btn btn--small btn--ghost btn--support" href="#support" aria-label="Support my work"><i class="ph ph-heart"></i><span>Support</span></a>
+    <a class="btn btn--small btn--ghost btn--support" href="support.html" aria-label="Support my work"><i class="ph ph-heart"></i><span>Support</span></a>
     <a class="btn btn--small" href="CV_Oleksandr_Zarutskyi_EN.pdf" download>Download CV</a>
   </div>
 </header>
@@ -358,11 +358,13 @@
     <a class="btn" href="https://t.me/th3passer" target="_blank" rel="noopener"><i class="ph ph-telegram-logo"></i>Message on Telegram</a>
     <a class="link" href="mailto:thepass3r@gmail.com"><i class="ph ph-envelope-simple"></i>thepass3r@gmail.com</a>
     <a class="link" href="https://github.com/thepass3r" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i>github.com/thepass3r</a>
+    <a class="link" href="https://x.com/FilmkitStudio" target="_blank" rel="noopener"><i class="ph ph-x-logo"></i>@FilmkitStudio</a>
+    <a class="link" href="https://www.instagram.com/filmkitstudio/" target="_blank" rel="noopener"><i class="ph ph-instagram-logo"></i>@filmkitstudio</a>
     <a class="link" href="CV_Oleksandr_Zarutskyi_EN.pdf" download><i class="ph ph-file-arrow-down"></i>Download CV</a>
   </div>
   <!-- SUPPORT: rows with an empty href / data-addr are removed by main.js -->
-  <div class="support reveal" id="support">
-    <p class="support__title"><i class="ph ph-heart"></i>Like what I build? Support the work.</p>
+  <div class="support reveal" id="support" data-support-box>
+    <p class="support__title"><i class="ph ph-heart"></i>Like what I build? Support the work. <a class="support__more" href="support.html">Why I ask <i class="ph ph-arrow-right"></i></a></p>
     <div class="support__list">
       <button class="support__item" type="button" data-support data-addr="ZarikNPU@gmail.com" data-copied="Email copied"><i class="ph ph-paypal-logo"></i><span><strong>PayPal</strong><small class="support__addr"></small></span><i class="ph ph-copy"></i></button>
       <button class="support__item" type="button" data-support data-addr="TU9kNJHEUXmGgMgUiEMEBM7636wvG48H7K" data-net="USDT · TRC20"><i class="ph ph-currency-circle-dollar"></i><span><strong>USDT · TRC20</strong><small class="support__addr"></small></span><i class="ph ph-copy"></i></button>
@@ -375,6 +377,6 @@
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="main.js?v=7"></script>
+<script src="main.js?v=8"></script>
 </body>
 </html>

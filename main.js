@@ -105,6 +105,40 @@
     r.addEventListener('input', set); set();
   });
 
+  // Support block: drop unfilled rows, copy addresses on click.
+  // Runs before the GSAP early return: it must work with reduced motion too.
+  document.querySelectorAll('[data-support]').forEach((el) => {
+    const val = el.tagName === 'A' ? el.getAttribute('href') : el.dataset.addr;
+    if (!val) { el.remove(); return; }
+    if (el.tagName === 'A') return;
+    const out = el.querySelector('.support__addr');
+    const short = val.length > 20 ? `${val.slice(0, 8)}…${val.slice(-8)}` : val;
+    out.textContent = short;
+    el.title = val;
+    el.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(val); } catch (_) { return; }
+      out.textContent = el.dataset.copied || 'Address copied';
+      el.classList.add('is-copied');
+      setTimeout(() => { out.textContent = short; el.classList.remove('is-copied'); }, 1800);
+    });
+  });
+  document.querySelectorAll('[data-support-box]').forEach((box) => {
+    if (!box.querySelector('[data-support]')) box.remove();
+  });
+
+  // Support goal: hidden until a target is set; the bar is raised / target.
+  document.querySelectorAll('[data-goal]').forEach((g) => {
+    const target = Number(g.dataset.target), raised = Number(g.dataset.raised || 0);
+    if (!target) { g.remove(); return; }
+    const pct = Math.min(100, Math.round((raised / target) * 100));
+    g.querySelector('.goal__fill').style.width = pct + '%';
+    g.querySelector('.goal__raised').textContent = `$${raised.toLocaleString('en-US')}`;
+    g.querySelector('.goal__target').textContent = `$${target.toLocaleString('en-US')}`;
+    g.querySelector('.goal__bar').setAttribute('aria-valuenow', String(pct));
+  });
+  // Supporters wall: hidden while empty.
+  document.querySelectorAll('[data-wall]').forEach((w) => { if (!w.querySelector('li')) w.remove(); });
+
   if (!hasGsap || reduce) { document.querySelectorAll('[data-hero]').forEach((el) => (el.style.opacity = 1)); return; }
 
   gsap.registerPlugin(ScrollTrigger);
@@ -138,25 +172,6 @@
     });
     return () => { tween.scrollTrigger && tween.scrollTrigger.kill(); tween.kill(); pipe.classList.remove('is-pinned'); };
   });
-
-  // Support block: drop unfilled rows, copy crypto addresses on click.
-  document.querySelectorAll('[data-support]').forEach((el) => {
-    const val = el.tagName === 'A' ? el.getAttribute('href') : el.dataset.addr;
-    if (!val) { el.remove(); return; }
-    if (el.tagName === 'A') return;
-    const out = el.querySelector('.support__addr');
-    const short = val.length > 20 ? `${val.slice(0, 8)}…${val.slice(-8)}` : val;
-    out.textContent = short;
-    el.title = val;
-    el.addEventListener('click', async () => {
-      try { await navigator.clipboard.writeText(val); } catch (_) { return; }
-      out.textContent = el.dataset.copied || 'Address copied';
-      el.classList.add('is-copied');
-      setTimeout(() => { out.textContent = short; el.classList.remove('is-copied'); }, 1800);
-    });
-  });
-  const support = document.getElementById('support');
-  if (support && !support.querySelector('[data-support]')) support.remove();
 
   window.addEventListener('load', () => ScrollTrigger.refresh());
 })();
