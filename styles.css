@@ -512,3 +512,5 @@ body::after {
 @media (max-width: 520px) { .spwork { grid-template-columns: 1fr; } }
 .support__more { white-space: nowrap; color: var(--accent); text-decoration: none; display: inline-flex; align-items: center; gap: .25em; }
 .support__more:hover { text-decoration: underline; }
+.support__item--main { grid-column: 1 / -1; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
+.support__item--main strong { font-size: 1.05rem; }
