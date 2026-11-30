@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-<link rel="stylesheet" href="styles.css?v=11">
+<link rel="stylesheet" href="styles.css?v=12">
 </head>
 <body>
 
@@ -226,6 +226,22 @@
     <img src="assets/img/miks_app.webp" alt="Miks desktop app: a question answered after two file reads, with the tool ledger on the right" loading="lazy" decoding="async" width="1800" height="1302">
     <figcaption>A real run on a local gemma4 12B: two file reads, a correct count, 6.2 s. The ledger on the right logs every tool call the agent has made.</figcaption>
   </figure>
+  <div class="mlog">
+    <p class="eyebrow mlog__k reveal">New in November 2026</p>
+    <article class="mlog__main reveal">
+      <h3>Miks against Claude Code, on the same local model.</h3>
+      <p>Both engines got the same tasks on gemma4 12B and were judged by acceptance tests neither of them could see. Claude Code was 10 to 15 times faster on short fixes. It also reported <q>success</q> on code that failed the hidden tests in 5 of 21 runs. Miks's own verdict matched the tests in every run, so its core stays, and the bench found a real bug in its patcher on the way.</p>
+      <div class="mlog__table" role="table" aria-label="Hidden acceptance results">
+        <div role="row" class="mlog__row mlog__row--head"><span role="columnheader">Task set</span><span role="columnheader">Claude Code</span><span role="columnheader">Miks</span></div>
+        <div role="row" class="mlog__row"><span role="cell">Small modules</span><span role="cell">6/9 · 25&nbsp;s</span><span role="cell">9/9 · 39&nbsp;s</span></div>
+        <div role="row" class="mlog__row"><span role="cell">Fix by failing tests</span><span role="cell">3/3 · 40&nbsp;s</span><span role="cell">3/3 · 499&nbsp;s</span></div>
+        <div role="row" class="mlog__row"><span role="cell">False <q>success</q> reports</span><span role="cell">5 of 21</span><span role="cell">0</span></div>
+      </div>
+    </article>
+    <article class="mlog__item reveal"><i class="ph ph-sliders-horizontal"></i><h3>Studio</h3><p>Every generation recipe that has made real frames, one tab each: images, edits with the label kept intact, reference video, animation, voice, music up to 15 minutes. One GPU queue starts ComfyUI or the voice server when a job needs it.</p></article>
+    <article class="mlog__item reveal"><i class="ph ph-image-square"></i><h3>Images it can trust</h3><p>A skill that finds a freely licensed picture and checks the download really is an image before saving it. It exists because an agent once saved a 29-byte error page and called it a photo.</p></article>
+    <article class="mlog__item reveal"><i class="ph ph-arrow-u-down-right"></i><h3>Works to the end</h3><p>A short <q>yes</q> mid-task keeps the tools in hand, and messages typed while it works are queued into the loop instead of rejected. The agent no longer reports work it never did.</p></article>
+  </div>
 </section>
 
 <!-- VIBE -->
@@ -238,9 +254,9 @@
     <div class="vstat reveal"><span class="vstat__n"><span data-stat="commits_ai">657</span> of <span data-stat="commits_total">746</span></span><p>commits in Miks made in a pair with an AI agent. The other <span data-stat="commits_hand">89</span> by hand.</p></div>
     <div class="vstat reveal"><span class="vstat__n" data-stat="tests">2,400+</span><p>tests and a pre-commit hook. An agent's change that breaks one does not land.</p></div>
     <div class="vstat reveal"><span class="vstat__n">19 vs 23</span><p>tool calls out of 35: a Russian prompt cost a small model real calls. Measured on a bench, then fixed.</p></div>
-    <div class="vstat reveal"><span class="vstat__n">20</span><p>design decisions written down as notes, so a rejected idea never gets proposed twice.</p></div>
+    <div class="vstat reveal"><span class="vstat__n" data-stat="notes">20</span><p>design decisions written down as notes, so a rejected idea never gets proposed twice.</p></div>
   </div>
-  <p class="vibe__note reveal"><i class="ph ph-lightning"></i>This page was built the same way: one afternoon, an agent at the keyboard, me deciding and checking every screen.</p>
+  <p class="vibe__note reveal"><i class="ph ph-lightning"></i>This page was built the same way: one afternoon, an agent at the keyboard, me deciding and checking every screen. Its numbers refresh themselves every Monday, straight from YouTube and the Miks repository.</p>
 </section>
 
 <!-- STORE -->
