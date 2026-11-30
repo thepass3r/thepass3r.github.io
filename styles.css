@@ -275,6 +275,18 @@ body::after {
 .foot { max-width: var(--max); margin: 0 auto; padding: clamp(88px, 10vw, 136px) var(--pad) 48px; }
 .foot__title { font-size: clamp(2.4rem, 6vw, 5rem); line-height: 1; letter-spacing: -0.035em; max-width: 14ch; }
 .foot__links { margin-top: 40px; display: flex; flex-wrap: wrap; align-items: center; gap: 14px 28px; }
+.support { margin-top: 56px; }
+.support__title { display: flex; align-items: center; gap: .5em; color: var(--ink-2); font-size: 1rem; }
+.support__title i { color: var(--accent); }
+.support__list { margin-top: 16px; display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+.support__item { display: flex; align-items: center; gap: 14px; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--r); background: var(--panel); color: var(--ink); text-decoration: none; font: inherit; text-align: left; cursor: pointer; transition: border-color .2s; }
+.support__item:hover { border-color: var(--accent); }
+.support__item > i:first-child { font-size: 1.5rem; color: var(--accent); }
+.support__item > i:last-child { margin-left: auto; color: var(--ink-3); }
+.support__item span { display: flex; flex-direction: column; min-width: 0; }
+.support__item small { color: var(--ink-3); font-size: .82rem; }
+.support__addr { font-family: "Geist Mono", monospace; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.support__item.is-copied small { color: var(--accent); }
 .foot__meta { margin-top: 72px; padding-top: 22px; border-top: 1px solid var(--line); color: var(--ink-3); font-size: .9rem; }
 
 /* Reveal (driven by IntersectionObserver in main.js) */

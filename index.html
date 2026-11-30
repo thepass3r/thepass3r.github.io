@@ -17,7 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://unpkg.com/@phosphor-icons/web@2.1.1/src/regular/style.css">
-<link rel="stylesheet" href="styles.css?v=9">
+<link rel="stylesheet" href="styles.css?v=10">
 </head>
 <body>
 
@@ -341,11 +341,21 @@
     <a class="link" href="https://github.com/thepass3r" target="_blank" rel="noopener"><i class="ph ph-github-logo"></i>github.com/thepass3r</a>
     <a class="link" href="CV_Oleksandr_Zarutskyi_EN.pdf" download><i class="ph ph-file-arrow-down"></i>Download CV</a>
   </div>
+  <!-- SUPPORT: rows with an empty href / data-addr are removed by main.js -->
+  <div class="support reveal" id="support">
+    <p class="support__title"><i class="ph ph-heart"></i>Like what I build? Support the work.</p>
+    <div class="support__list">
+      <button class="support__item" type="button" data-support data-addr="ZarikNPU@gmail.com" data-copied="Email copied"><i class="ph ph-paypal-logo"></i><span><strong>PayPal</strong><small class="support__addr"></small></span><i class="ph ph-copy"></i></button>
+      <button class="support__item" type="button" data-support data-addr="TU9kNJHEUXmGgMgUiEMEBM7636wvG48H7K" data-net="USDT · TRC20"><i class="ph ph-currency-circle-dollar"></i><span><strong>USDT · TRC20</strong><small class="support__addr"></small></span><i class="ph ph-copy"></i></button>
+      <button class="support__item" type="button" data-support data-addr="UQCT73Sitxzw_7oZLeIlA7diM2FDN010e7LUu8Ri3_RFaOuS" data-net="USDT · TON"><i class="ph ph-currency-circle-dollar"></i><span><strong>USDT · TON</strong><small class="support__addr"></small></span><i class="ph ph-copy"></i></button>
+      <button class="support__item" type="button" data-support data-addr="1GrCCEPcVbvMbNm6UMKLcgViGPUJPTAyeK" data-net="BTC"><i class="ph ph-currency-btc"></i><span><strong>Bitcoin</strong><small class="support__addr"></small></span><i class="ph ph-copy"></i></button>
+    </div>
+  </div>
   <p class="foot__meta">Kyiv region, Ukraine. Remote, written-first communication. Every illustration, cover and video on this page was generated on my own GPU.</p>
 </footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
-<script src="main.js?v=5"></script>
+<script src="main.js?v=7"></script>
 </body>
 </html>

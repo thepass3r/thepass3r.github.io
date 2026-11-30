@@ -139,5 +139,24 @@
     return () => { tween.scrollTrigger && tween.scrollTrigger.kill(); tween.kill(); pipe.classList.remove('is-pinned'); };
   });
 
+  // Support block: drop unfilled rows, copy crypto addresses on click.
+  document.querySelectorAll('[data-support]').forEach((el) => {
+    const val = el.tagName === 'A' ? el.getAttribute('href') : el.dataset.addr;
+    if (!val) { el.remove(); return; }
+    if (el.tagName === 'A') return;
+    const out = el.querySelector('.support__addr');
+    const short = val.length > 20 ? `${val.slice(0, 8)}…${val.slice(-8)}` : val;
+    out.textContent = short;
+    el.title = val;
+    el.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(val); } catch (_) { return; }
+      out.textContent = el.dataset.copied || 'Address copied';
+      el.classList.add('is-copied');
+      setTimeout(() => { out.textContent = short; el.classList.remove('is-copied'); }, 1800);
+    });
+  });
+  const support = document.getElementById('support');
+  if (support && !support.querySelector('[data-support]')) support.remove();
+
   window.addEventListener('load', () => ScrollTrigger.refresh());
 })();
