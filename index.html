@@ -63,8 +63,8 @@
 
 <!-- NUMBERS -->
 <section class="stats" aria-label="Key numbers">
-  <div class="stat"><span class="stat__n" data-count="33">33</span><span class="stat__l">videos published in four weeks</span></div>
-  <div class="stat"><span class="stat__n" data-count="115" data-suffix="k">115k</span><span class="stat__l">lines of Python in my agent</span></div>
+  <div class="stat"><span class="stat__n" data-stat="videos_total" data-count="33">33</span><span class="stat__l">videos published in <span data-stat="videos_span">four weeks</span></span></div>
+  <div class="stat"><span class="stat__n" data-stat="py_lines" data-count="115" data-suffix="k">115k</span><span class="stat__l">lines of Python in my agent</span></div>
   <div class="stat"><span class="stat__n" data-count="9316" data-format="thousands">9,316</span><span class="stat__l">products in the store I built</span></div>
   <div class="stat"><span class="stat__n" data-count="16" data-suffix=" GB">16 GB</span><span class="stat__l">of VRAM for all of it</span></div>
 </section>
@@ -102,7 +102,7 @@
       </button>
       <div class="cell__body">
         <div class="chan"><img src="assets/img/av_ages.webp" alt="" width="40" height="40"><div><strong>Ages Lived</strong><span>History documentaries</span></div></div>
-        <p>Seven films of 15 to 23 minutes about ordinary life in the past. Script from checked sources, flat illustrated style, my own fact gate.</p>
+        <p><span data-stat="ages_count">Seven</span> films of 15 to 23 minutes about ordinary life in the past. Script from checked sources, flat illustrated style, my own fact gate.</p>
       </div>
     </article>
 
@@ -110,7 +110,7 @@
       <video src="assets/loop_mix03.mp4" poster="assets/img/loop_mix03.jpg" autoplay muted loop playsinline aria-hidden="true"></video>
       <div class="cell__overlay">
         <div class="chan"><img src="assets/img/av_sidea.webp" alt="" width="40" height="40"><div><strong>Side A Nights</strong><span>Sad deep house mixes</span></div></div>
-        <p>Eight mixes of 36 to 60 minutes. Every song written, sung and mastered by models, every cover a seamless animated loop.</p>
+        <p><span data-stat="sidea_count">Eight</span> mixes of 36 to 60 minutes. Every song written, sung and mastered by models, every cover a seamless animated loop.</p>
       </div>
     </article>
 
@@ -125,7 +125,7 @@
 
     <article class="cell cell--note reveal">
       <i class="ph ph-ghost"></i>
-      <p><strong>Plus 18 horror shorts</strong> on a third channel. Weekly output is about ten videos, produced by the same queue on the same card.</p>
+      <p><strong>Plus <span data-stat="horror_count">18</span> horror shorts</strong> on a third channel. Weekly output is about ten videos, produced by the same queue on the same card.</p>
     </article>
   </div>
 </section>
@@ -204,8 +204,8 @@
     <h2 class="h2 reveal">Miks, the agent that runs it.</h2>
     <p class="lead reveal">A desktop assistant on local models. It researches, writes code, runs the tools and checks its own answers. Every gate in it came from a real failure and is locked by a test.</p>
     <dl class="figures reveal">
-      <div><dt>115k</dt><dd>lines of Python</dd></div>
-      <div><dt>2,300+</dt><dd>tests</dd></div>
+      <div><dt data-stat="py_lines_text">115k</dt><dd>lines of Python</dd></div>
+      <div><dt data-stat="tests">2,300+</dt><dd>tests</dd></div>
       <div><dt>37/37</dt><dd>tool-router benchmark</dd></div>
       <div><dt>19k to 1.5k</dt><dd>tokens per request</dd></div>
     </dl>
@@ -235,8 +235,8 @@
     <p class="lead reveal">Most of my code is written together with AI coding agents: Claude Code and my own Miks. I set the goal, review every diff and measure the result. Tests decide what ships.</p>
   </div>
   <div class="vibe__grid">
-    <div class="vstat reveal"><span class="vstat__n">648 of 737</span><p>commits in Miks made in a pair with an AI agent. The other 89 by hand.</p></div>
-    <div class="vstat reveal"><span class="vstat__n">2,300+</span><p>tests and a pre-commit hook. An agent's change that breaks one does not land.</p></div>
+    <div class="vstat reveal"><span class="vstat__n"><span data-stat="commits_ai">648</span> of <span data-stat="commits_total">737</span></span><p>commits in Miks made in a pair with an AI agent. The other <span data-stat="commits_hand">89</span> by hand.</p></div>
+    <div class="vstat reveal"><span class="vstat__n" data-stat="tests">2,300+</span><p>tests and a pre-commit hook. An agent's change that breaks one does not land.</p></div>
     <div class="vstat reveal"><span class="vstat__n">19 vs 23</span><p>tool calls out of 35: a Russian prompt cost a small model real calls. Measured on a bench, then fixed.</p></div>
     <div class="vstat reveal"><span class="vstat__n">20</span><p>design decisions written down as notes, so a rejected idea never gets proposed twice.</p></div>
   </div>
