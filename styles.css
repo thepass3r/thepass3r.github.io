@@ -514,3 +514,5 @@ body::after {
 .support__more:hover { text-decoration: underline; }
 .support__item--main { grid-column: 1 / -1; border-color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, var(--panel)); }
 .support__item--main strong { font-size: 1.05rem; }
+.goal--kofi { display: flex; align-items: center; justify-content: space-between; gap: 20px 40px; flex-wrap: wrap; }
+.goal--kofi .goal__head { flex: 1 1 420px; }
